@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+TASK_BRIEF.md
+BUILD_STATUS.json
+REVIEW_FEEDBACK.md
+PR_READY.md
+TEARDOWN_AND_OUTREACH.md
