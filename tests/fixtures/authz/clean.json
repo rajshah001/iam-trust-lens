@@ -1,0 +1,145 @@
+{
+  "UserDetailList": [
+    {
+      "Path": "/",
+      "UserName": "alice",
+      "UserId": "AIDAEXAMPLEALICE00001",
+      "Arn": "arn:aws:iam::111122223333:user/alice",
+      "CreateDate": "2025-06-01T00:00:00Z",
+      "GroupList": ["Developers"],
+      "UserPolicyList": [],
+      "AttachedManagedPolicies": []
+    }
+  ],
+  "GroupDetailList": [
+    {
+      "Path": "/",
+      "GroupName": "Developers",
+      "GroupId": "AGPAEXAMPLEDEVS00001",
+      "Arn": "arn:aws:iam::111122223333:group/Developers",
+      "CreateDate": "2025-06-01T00:00:00Z",
+      "GroupPolicyList": [],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "ScopedReadOnlyS3",
+          "PolicyArn": "arn:aws:iam::111122223333:policy/ScopedReadOnlyS3"
+        }
+      ]
+    }
+  ],
+  "RoleDetailList": [
+    {
+      "Path": "/",
+      "RoleName": "AppDeployer",
+      "RoleId": "AROAEXAMPLEDEPLOY0001",
+      "Arn": "arn:aws:iam::111122223333:role/AppDeployer",
+      "CreateDate": "2025-06-01T00:00:00Z",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "AllowEC2Service",
+            "Effect": "Allow",
+            "Principal": { "Service": "ec2.amazonaws.com" },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [
+        {
+          "PolicyName": "DeployScopedBuckets",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "WriteArtifactsBucket",
+                "Effect": "Allow",
+                "Action": ["s3:GetObject", "s3:PutObject"],
+                "Resource": "arn:aws:s3:::acme-deploy-artifacts/*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": [],
+      "RoleLastUsed": {
+        "LastUsedDate": "2026-12-10T09:00:00Z",
+        "Region": "us-east-1"
+      }
+    },
+    {
+      "Path": "/",
+      "RoleName": "InternalReleaseWorker",
+      "RoleId": "AROAEXAMPLERELEASE002",
+      "Arn": "arn:aws:iam::111122223333:role/InternalReleaseWorker",
+      "CreateDate": "2025-06-01T00:00:00Z",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "AllowSpecificInternalRole",
+            "Effect": "Allow",
+            "Principal": { "AWS": "arn:aws:iam::111122223333:role/AppDeployer" },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [
+        {
+          "PolicyName": "ConditionalLambdaPassRole",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "PassRoleToLambdaOnly",
+                "Effect": "Allow",
+                "Action": ["iam:PassRole", "lambda:CreateFunction"],
+                "Resource": "*",
+                "Condition": {
+                  "StringEquals": {
+                    "iam:PassedToService": "lambda.amazonaws.com"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": [],
+      "RoleLastUsed": {
+        "LastUsedDate": "2026-12-11T14:30:00Z",
+        "Region": "us-east-1"
+      }
+    }
+  ],
+  "Policies": [
+    {
+      "PolicyName": "ScopedReadOnlyS3",
+      "PolicyId": "ANPAEXAMPLES3RO00001",
+      "Arn": "arn:aws:iam::111122223333:policy/ScopedReadOnlyS3",
+      "Path": "/",
+      "DefaultVersionId": "v2",
+      "PolicyVersionList": [
+        {
+          "VersionId": "v1",
+          "IsDefaultVersion": false,
+          "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "iam:AttachRolePolicy",
+                "Resource": "*"
+              }
+            ]
+          }
+        },
+        {
+          "VersionId": "v2",
+          "IsDefaultVersion": true,
+          "Document": "%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Action%22%3A%5B%22s3%3AGetObject%22%2C%22s3%3AListBucket%22%5D%2C%22Resource%22%3A%5B%22arn%3Aaws%3As3%3A%3A%3Aacme-docs%22%2C%22arn%3Aaws%3As3%3A%3A%3Aacme-docs%2F%2A%22%5D%7D%5D%7D"
+        }
+      ]
+    }
+  ]
+}

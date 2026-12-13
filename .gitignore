@@ -12,6 +12,7 @@ htmlcov/
 dist/
 build/
 .DS_Store
+uv.lock
 TASK_BRIEF.md
 BUILD_STATUS.json
 REVIEW_FEEDBACK.md

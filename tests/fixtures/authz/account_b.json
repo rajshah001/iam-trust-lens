@@ -1,0 +1,103 @@
+{
+  "UserDetailList": [],
+  "GroupDetailList": [],
+  "RoleDetailList": [
+    {
+      "Path": "/",
+      "RoleName": "ProdBreakGlass",
+      "RoleId": "AROAEXAMPLEPROD00001",
+      "Arn": "arn:aws:iam::333344445555:role/ProdBreakGlass",
+      "CreateDate": "2025-02-01T00:00:00Z",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "TrustOpsAccountRoot",
+            "Effect": "Allow",
+            "Principal": { "AWS": "arn:aws:iam::222233334444:root" },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "ProdRolePolicyWriter",
+          "PolicyArn": "arn:aws:iam::333344445555:policy/ProdRolePolicyWriter"
+        }
+      ],
+      "RoleLastUsed": {
+        "LastUsedDate": "2026-12-10T10:00:00Z",
+        "Region": "us-east-1"
+      }
+    },
+    {
+      "Path": "/",
+      "RoleName": "ProdDataReader",
+      "RoleId": "AROAEXAMPLEDATA00002",
+      "Arn": "arn:aws:iam::333344445555:role/ProdDataReader",
+      "CreateDate": "2025-02-01T00:00:00Z",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "TrustRelayWithExternalId",
+            "Effect": "Allow",
+            "Principal": { "AWS": "arn:aws:iam::222233334444:role/RelayRole" },
+            "Action": "sts:AssumeRole",
+            "Condition": {
+              "StringEquals": {
+                "sts:ExternalId": "relay-secret-99"
+              }
+            }
+          }
+        ]
+      },
+      "RolePolicyList": [
+        {
+          "PolicyName": "ReadAnalyticsBucket",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "s3:GetObject",
+                "Resource": "arn:aws:s3:::acme-prod-analytics/*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": [],
+      "RoleLastUsed": {
+        "LastUsedDate": "2026-12-12T10:00:00Z",
+        "Region": "us-east-1"
+      }
+    }
+  ],
+  "Policies": [
+    {
+      "PolicyName": "ProdRolePolicyWriter",
+      "PolicyId": "ANPAEXAMPLEWRIT00001",
+      "Arn": "arn:aws:iam::333344445555:policy/ProdRolePolicyWriter",
+      "Path": "/",
+      "DefaultVersionId": "v1",
+      "PolicyVersionList": [
+        {
+          "VersionId": "v1",
+          "IsDefaultVersion": true,
+          "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Effect": "Allow",
+                "Action": "iam:PutRolePolicy",
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

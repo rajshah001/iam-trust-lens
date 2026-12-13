@@ -1,0 +1,222 @@
+{
+  "UserDetailList": [
+    {
+      "Path": "/",
+      "UserName": "ci-admin",
+      "UserId": "AIDAEXAMPLECIADM00001",
+      "Arn": "arn:aws:iam::111122223333:user/ci-admin",
+      "CreateDate": "2025-01-10T00:00:00Z",
+      "GroupList": ["PlatformEscalators"],
+      "UserPolicyList": [],
+      "AttachedManagedPolicies": []
+    }
+  ],
+  "GroupDetailList": [
+    {
+      "Path": "/",
+      "GroupName": "PlatformEscalators",
+      "GroupId": "AGPAEXAMPLEPLAT00001",
+      "Arn": "arn:aws:iam::111122223333:group/PlatformEscalators",
+      "CreateDate": "2025-01-10T00:00:00Z",
+      "GroupPolicyList": [
+        {
+          "PolicyName": "KeyManagementWildcard",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "AllowCreateAnyKey",
+                "Effect": "Allow",
+                "Action": "iam:CreateAccessKey",
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": []
+    }
+  ],
+  "RoleDetailList": [
+    {
+      "Path": "/",
+      "RoleName": "PublicWildcardAdmin",
+      "RoleId": "AROAEXAMPLEPUB000001",
+      "Arn": "arn:aws:iam::111122223333:role/PublicWildcardAdmin",
+      "CreateDate": "2025-01-10T00:00:00Z",
+      "AssumeRolePolicyDocument": "%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Sid%22%3A%22AllowWildcard%22%2C%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%22%2A%22%2C%22Action%22%3A%22sts%3AAssumeRole%22%7D%5D%7D",
+      "RolePolicyList": [],
+      "AttachedManagedPolicies": [
+        {
+          "PolicyName": "AttachPolicyAdmin",
+          "PolicyArn": "arn:aws:iam::111122223333:policy/AttachPolicyAdmin"
+        }
+      ],
+      "RoleLastUsed": {}
+    },
+    {
+      "Path": "/",
+      "RoleName": "VendorCrossAccountRole",
+      "RoleId": "AROAEXAMPLEVEND00002",
+      "Arn": "arn:aws:iam::111122223333:role/VendorCrossAccountRole",
+      "CreateDate": "2024-05-01T00:00:00Z",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "TrustExternalVendorNoGuard",
+            "Effect": "Allow",
+            "Principal": { "AWS": "arn:aws:iam::999988887777:role/VendorCollector" },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [],
+      "AttachedManagedPolicies": [],
+      "RoleLastUsed": {
+        "LastUsedDate": "2025-01-15T12:00:00Z",
+        "Region": "us-east-1"
+      }
+    },
+    {
+      "Path": "/",
+      "RoleName": "BroadGitHubOIDCRole",
+      "RoleId": "AROAEXAMPLEOIDC00003",
+      "Arn": "arn:aws:iam::111122223333:role/BroadGitHubOIDCRole",
+      "CreateDate": "2025-03-01T00:00:00Z",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "AllowAnyOrgRepo",
+            "Effect": "Allow",
+            "Principal": {
+              "Federated": "arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com"
+            },
+            "Action": "sts:AssumeRoleWithWebIdentity",
+            "Condition": {
+              "StringEquals": {
+                "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
+              },
+              "StringLike": {
+                "token.actions.githubusercontent.com:sub": "repo:acme/*"
+              }
+            }
+          }
+        ]
+      },
+      "RolePolicyList": [
+        {
+          "PolicyName": "LambdaDeployCompound",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "PassRoleAndCreateLambda",
+                "Effect": "Allow",
+                "Action": ["iam:PassRole", "lambda:CreateFunction"],
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": [],
+      "RoleLastUsed": {
+        "LastUsedDate": "2026-12-12T08:00:00Z",
+        "Region": "us-east-1"
+      }
+    },
+    {
+      "Path": "/",
+      "RoleName": "TypoServiceRole",
+      "RoleId": "AROAEXAMPLETYPO00004",
+      "Arn": "arn:aws:iam::111122223333:role/TypoServiceRole",
+      "CreateDate": "2025-04-01T00:00:00Z",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "BadServiceDomain",
+            "Effect": "Allow",
+            "Principal": { "Service": "lambda.amazonaws.co" },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [],
+      "AttachedManagedPolicies": [],
+      "RoleLastUsed": {}
+    },
+    {
+      "Path": "/",
+      "RoleName": "ConditionalBuilderRole",
+      "RoleId": "AROAEXAMPLECOND00005",
+      "Arn": "arn:aws:iam::111122223333:role/ConditionalBuilderRole",
+      "CreateDate": "2025-05-01T00:00:00Z",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Sid": "AllowCodeBuild",
+            "Effect": "Allow",
+            "Principal": { "Service": "codebuild.amazonaws.com" },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      },
+      "RolePolicyList": [
+        {
+          "PolicyName": "ConditionalPolicyEdit",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "ScopedByTagCondition",
+                "Effect": "Allow",
+                "Action": "iam:PutRolePolicy",
+                "Resource": "*",
+                "Condition": {
+                  "StringEquals": {
+                    "aws:ResourceTag/env": "sandbox"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "AttachedManagedPolicies": [],
+      "RoleLastUsed": {
+        "LastUsedDate": "2026-12-01T08:00:00Z",
+        "Region": "us-east-1"
+      }
+    }
+  ],
+  "Policies": [
+    {
+      "PolicyName": "AttachPolicyAdmin",
+      "PolicyId": "ANPAEXAMPLEATTH00001",
+      "Arn": "arn:aws:iam::111122223333:policy/AttachPolicyAdmin",
+      "Path": "/",
+      "DefaultVersionId": "v1",
+      "PolicyVersionList": [
+        {
+          "VersionId": "v1",
+          "IsDefaultVersion": true,
+          "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              {
+                "Sid": "AttachAnyRolePolicy",
+                "Effect": "Allow",
+                "Action": "iam:AttachRolePolicy",
+                "Resource": "*"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
